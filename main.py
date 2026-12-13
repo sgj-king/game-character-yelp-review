@@ -1,7 +1,19 @@
+#!/usr/bin/env python3
+"""Write one Yelp-style review line from a game character to /output/entry.txt."""
+
 import os
 
-LINE = "\u2605 One star. I'm the final boss: my player rage-quits mid-fight, blames the lag, then respawns in the same lava pit \u2014 47 deaths, zero lessons learned, and somehow it's MY fault."
+REVIEW = (
+    "\u2605 One star: my hero hoards 99 healing potions, uses none, "
+    "and watches me die mid-boss. I am a companion, not a backpack."
+)
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE)
+
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(REVIEW)
+
+
+if __name__ == "__main__":
+    main()
